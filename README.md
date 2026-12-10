@@ -1,7 +1,12 @@
 # Emacs Mac Port
 
 ## What is Emacs Mac Port?
-The official repository of Emacs Mac port: https://bitbucket.org/mituharu/emacs-mac/overview
+The official repository of Emacs Mac port was
+https://bitbucket.org/mituharu/emacs-mac, which has been deactivated by
+Bitbucket since December 2026. The source code of all releases (Emacs
+28, 29) is preserved in the experimental repo
+https://github.com/jdtsmith/emacs-mac, which this tap now uses as the
+upstream.
 
 > This is "Mac port" addition to GNU Emacs 29.  This provides a native
 > GUI support for OS X 10.10 - macOS 13.  Note that Emacs 23 and later
@@ -9,7 +14,7 @@ The official repository of Emacs Mac port: https://bitbucket.org/mituharu/emacs-
 > if it is good enough for you, then you don't need to try this.
 
 Please see the full feature list
-[here](https://bitbucket.org/mituharu/emacs-mac/src/master/README-mac).
+[here](https://github.com/jdtsmith/emacs-mac/blob/55768fe4781855e8cd4af721c8bf0610ed952e97/README-mac).
 
 ### Emacs Mac Port 30 and above (the experimental repo)
 Development from the official repository slowed down after Emacs 29

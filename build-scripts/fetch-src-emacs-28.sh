@@ -7,7 +7,7 @@ MACPORT_VAR="28.3-rc1-mac-9.2"
 COMMIT_HASH="25008e087de5e784605a7fe0b445af0cbfa6bfc4"
 
 echo "fetch tarball"
-curl -L "https://bitbucket.org/mituharu/emacs-mac/get/$COMMIT_HASH.tar.gz" -o "emacs-$MACPORT_VAR.tar.gz"
+curl -L "https://github.com/jdtsmith/emacs-mac/archive/$COMMIT_HASH.tar.gz" -o "emacs-$MACPORT_VAR.tar.gz"
 mkdir "$OUTPUT_DIR"
 tar xf "emacs-$MACPORT_VAR.tar.gz" -C "./$OUTPUT_DIR" --strip-components=1
 

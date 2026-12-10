@@ -8,14 +8,9 @@ OUTPUT_DIR="$3"
 
 MULTI_TTY_PATCH=emacs-mac-29-multi-tty.diff
 echo "fetch tarball"
-if [ "$1" = "head" ]; then
-  git clone --depth=1 --branch=work https://bitbucket.org/mituharu/emacs-mac.git "$OUTPUT_DIR"
-  MULTI_TTY_PATCH=emacs-mac-29.2-rc-1-multi-tty.diff
-else
-  curl -L "https://bitbucket.org/mituharu/emacs-mac/get/$COMMIT_HASH.tar.gz" -o "emacs-$MACPORT_VAR.tar.gz"
-  mkdir "$OUTPUT_DIR"
-  tar xf "emacs-$MACPORT_VAR.tar.gz" -C "./$OUTPUT_DIR" --strip-components=1
-fi
+curl -L "https://github.com/jdtsmith/emacs-mac/archive/$COMMIT_HASH.tar.gz" -o "emacs-$MACPORT_VAR.tar.gz"
+mkdir "$OUTPUT_DIR"
+tar xf "emacs-$MACPORT_VAR.tar.gz" -C "./$OUTPUT_DIR" --strip-components=1
 
 echo "apply patch: --with-natural-title-bar"
 patch -d "$OUTPUT_DIR" -p1 < ../patches/emacs-mac-title-bar-9.1.diff
