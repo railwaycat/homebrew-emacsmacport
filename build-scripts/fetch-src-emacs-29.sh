@@ -4,10 +4,10 @@ set -e
 
 OUTPUT_DIR="$1"
 MACPORT_VAR="29.4-mac-10.1"
-COMMIT_HASH="5a9b8b89ddf75f6f7c5e584e82d021bfa7383805"
+COMMIT_HASH="55768fe4781855e8cd4af721c8bf0610ed952e97"
 
 echo "fetch tarball"
-curl -L "https://bitbucket.org/mituharu/emacs-mac/get/$COMMIT_HASH.tar.gz" -o "emacs-$MACPORT_VAR.tar.gz"
+curl -L "https://github.com/jdtsmith/emacs-mac/archive/$COMMIT_HASH.tar.gz" -o "emacs-$MACPORT_VAR.tar.gz"
 mkdir "$OUTPUT_DIR"
 tar xf "emacs-$MACPORT_VAR.tar.gz" -C "./$OUTPUT_DIR" --strip-components=1
 

@@ -14,13 +14,9 @@ class EmacsMacAT29 < Formula
   @@urlResolver = UrlResolver.new(ENV["HOMEBREW_EMACS_MAC_MODE"] || "remote")
 
   stable do
-    url "https://bitbucket.org/mituharu/emacs-mac/get/5a9b8b89ddf75f6f7c5e584e82d021bfa7383805.tar.gz"
+    url "https://github.com/jdtsmith/emacs-mac/archive/55768fe4781855e8cd4af721c8bf0610ed952e97.tar.gz"
     version "emacs-29.4-mac-10.1"
-    sha256 "c96775606b8a629eaeb551ad99ff486fc42cd42b0c09071f3fef4712c116d837"
-  end
-
-  head do
-    url "https://bitbucket.org/mituharu/emacs-mac.git", branch: "work"
+    sha256 "9f7683dcc524c22697bed58104c74d5974efafad6fd8033fa0ee7b4a62bb3d7d"
   end
 
   patch do
@@ -44,9 +40,9 @@ class EmacsMacAT29 < Formula
   option "without-modules", "Build without dynamic modules support"
   option "with-ctags", "Don't remove the ctags executable that emacs provides"
   option "with-no-title-bars",
-         "Build with a patch for no title bars on frames (not recommended to use with --HEAD option)"
+         "Build with a patch for no title bars on frames"
   option "with-natural-title-bar",
-         "Build with a patch for title bar color inferred by theme (not recommended to use with --HEAD option)"
+         "Build with a patch for title bar color inferred by theme"
   option "with-starter", "Build with a starter script to start emacs GUI from CLI"
   option "with-mac-metal", "use Metal framework in application-side double buffering (experimental)"
   option "with-native-comp", \
@@ -84,7 +80,6 @@ class EmacsMacAT29 < Formula
   depends_on "librsvg" => :optional
 
   if build.with? "no-title-bars"
-    # odie "--with-no-title-bars patch not supported on --HEAD" if build.head?
     patch do
       url (@@urlResolver.patch_url "emacs-26.2-rc1-mac-7.5-no-title-bar"), using: CopyDownloadStrategy
       sha256 "8319fd9568037c170f5990f608fb5bd82cd27346d1d605a83ac47d5a82da6066"
